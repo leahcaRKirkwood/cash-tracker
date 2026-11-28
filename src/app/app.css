@@ -1,0 +1,256 @@
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+  padding: clamp(32px, 5vw, 64px) 24px 56px;
+}
+
+header, .balance {
+  grid-column: 1 / -1;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 36px);
+}
+
+header p {
+  margin: 6px 0 0;
+  color: #718078;
+}
+
+.balance {
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #183d30, #28764f);
+  color: white;
+}
+
+.balance p {
+  margin: 0 0 8px;
+}
+
+.balance h2 {
+  margin: 0;
+  font-size: clamp(40px, 7vw, 56px);
+}
+
+.panel {
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #e4ebe6;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.panel h2 {
+  margin: 0 0 20px;
+}
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfe7e1;
+  border-radius: 10px;
+  font: inherit;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 3px solid #27834f33;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: #27834f;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.transaction-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.transaction-actions button {
+  height: 54px;
+  flex: 1;
+  font-size: 24px;
+}
+
+.action-label {
+  display: none;
+}
+
+.transaction-controls .delete-button,
+.clear-all {
+  background: #fff0ef;
+  color: #ad4b45;
+}
+
+.transaction-actions .subtract-button {
+  background: #792b26;
+  color: #fff;
+}
+
+.transaction-actions .subtract-button.selected {
+  background: #63211d;
+  color: white;
+}
+
+.transaction {
+  padding: 15px 0;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.transaction-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.transaction strong {
+  overflow-wrap: anywhere;
+}
+
+.transaction small {
+  display: block;
+  margin-top: 5px;
+  color: #849188;
+}
+
+.transaction-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.transaction-editor .transaction-controls {
+  margin-top: 12px;
+}
+
+.transaction-controls button {
+  padding: 8px 12px;
+}
+
+.transaction-controls .icon-button {
+  padding: 8px;
+  line-height: 0;
+}
+
+.icon-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.transaction-controls .secondary-button {
+  background: #eef3ef;
+  color: #4b5e52;
+}
+
+.income, .expense {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.income {
+  color: #27834f;
+}
+
+.expense, .error {
+  color: #a63f3f;
+}
+
+.empty {
+  color: #849188;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .container {
+    grid-template-columns: 1fr;
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    gap: 16px;
+    padding: 26px 16px 40px;
+  }
+
+  .balance {
+    padding: 24px 22px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .transaction-actions {
+    gap: 8px;
+  }
+
+  .transaction-actions button {
+    height: 48px;
+    min-width: 0;
+    flex: 1;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 8px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .transaction-actions button > span:first-child {
+    width: 24px;
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .action-label {
+    display: inline;
+  }
+
+  .transaction-summary {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .transaction-editor .transaction-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .transaction-editor .transaction-controls button {
+    width: 100%;
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,141 @@
+:root {
+  color-scheme: dark;
+  --page: #0d1411;
+  --panel: #17211b;
+  --panel-border: #2b3a31;
+  --field: #101813;
+  --field-border: #35463b;
+  --text: #e5eee8;
+  --muted: #aab8ae;
+  --positive: #7ed69c;
+  --negative: #ff938b;
+  --negative-surface: #402b29;
+  --divider: #29372f;
+  --secondary: #2b3a31;
+  --secondary-text: #dbe7de;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(56, 117, 81, 0.14), transparent 34rem),
+    var(--page);
+  color: var(--text);
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+app-root.dark-theme {
+  color-scheme: dark;
+  background: var(--page);
+  color: var(--text);
+}
+
+app-root.dark-theme .balance {
+  background: linear-gradient(125deg, #123b2b, #1d6946 65%, #174a35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+}
+
+app-root.dark-theme header p,
+app-root.dark-theme .transaction small,
+app-root.dark-theme .empty {
+  color: var(--muted);
+}
+
+app-root.dark-theme .panel {
+  border-color: var(--panel-border);
+  background: var(--panel);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+app-root.dark-theme .panel h2,
+app-root.dark-theme label,
+app-root.dark-theme .transaction strong {
+  color: var(--text);
+}
+
+app-root.dark-theme input {
+  border-color: var(--field-border);
+  background: var(--field);
+  color: var(--text);
+}
+
+app-root input[type="number"] {
+  appearance: textfield;
+}
+
+app-root input[type="number"]::-webkit-inner-spin-button,
+app-root input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+app-root.dark-theme .transaction {
+  border-color: var(--divider);
+}
+
+app-root.dark-theme .transaction-controls .delete-button,
+app-root.dark-theme .clear-all {
+  background: var(--negative-surface);
+  color: var(--negative);
+}
+
+app-root.dark-theme .clear-all {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+app-root.dark-theme .transaction-actions .subtract-button {
+  background: #792b26;
+  color: #fff;
+}
+
+app-root.dark-theme .transaction-actions .add-button:hover {
+  background: #206b41;
+}
+
+app-root.dark-theme .transaction-actions .subtract-button:hover,
+app-root.dark-theme .transaction-actions .subtract-button.selected {
+  background: #63211d;
+}
+
+app-root.dark-theme input:focus-visible,
+app-root.dark-theme button:focus-visible {
+  outline-color: #73d99d;
+}
+
+app-root.dark-theme .transaction-actions .add-button {
+  background: #27834f;
+}
+
+app-root.dark-theme .transaction-controls .secondary-button {
+  background: var(--secondary);
+  color: var(--secondary-text);
+}
+
+app-root.dark-theme .income {
+  color: var(--positive);
+}
+
+app-root.dark-theme .expense,
+app-root.dark-theme .error {
+  color: var(--negative);
+}
