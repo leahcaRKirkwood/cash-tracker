@@ -3,8 +3,8 @@
   "short_name": "cash-tracker",
   "theme_color": "#0d1411",
   "display": "standalone",
-  "scope": "./",
-  "start_url": "./",
+  "scope": "/cash-tracker/",
+  "start_url": "/cash-tracker/",
   "icons": [
     {
       "src": "icons/icon-72x72.png",
